@@ -1,56 +1,78 @@
-# SmartMarks – Real-Time Bookmark Manager
+# 🚀 Smart Bookmark App
 
-A secure, real-time bookmark management application built using **Next.js (App Router)** and **Supabase**.
+A full-stack, production-ready bookmark management application built using **Next.js, Supabase, and Tailwind CSS**.
 
-This project allows users to authenticate with Google, save bookmarks privately, organize them using tags, and experience real-time updates across devices.
-
----
-
-## 🚀 Live Demo
- 
-🔗 GitHub Repo: https://github.com/ramyamuddala/Smart_Bookmark_App.git
+This application allows users to securely save, organize, and manage bookmarks with real-time updates, tag-based grouping, and a modern responsive UI.
 
 ---
 
-## 🧠 Overview
+## 🌍 Live Demo
 
-SmartMarks is a modern bookmark manager that demonstrates:
+🔗 https://smartbookmarkmanager-six.vercel.app
 
-- Secure authentication
-- Row-Level Security (RLS)
-- Real-time database updates
-- Clean and responsive UI
+---
+
+## 📂 Repository
+
+🔗 https://github.com/ramyamuddala/Smart_Bookmark_App.git
+
+
+---
+
+# 📌 Overview
+
+The Smart Bookmark App provides:
+
+- Secure Google Authentication
+- Private user-based bookmark storage
+- Real-time synchronization
 - Tag-based grouping
-- Dark mode support
-- Animated UI interactions
+- Animated expand/collapse sections
+- Auto title fetching from URLs
+- Favicon preview
+- Search functionality
+- Dark mode toggle
+- Stats dashboard
 
-The goal was to create a scalable and privacy-focused bookmarking system.
-
----
-
-## 🏗️ Tech Stack
-
-- **Next.js 16 (App Router)**
-- **Supabase (Auth + Database + Realtime)**
-- **PostgreSQL**
-- **Tailwind CSS**
-- **Framer Motion (animations)**
-- **Lucide Icons**
+The application is fully deployed and production-ready.
 
 ---
 
-## 🔐 Authentication & Privacy
+# 🛠 Tech Stack
 
-Authentication is handled using **Supabase Google OAuth**.
+- **Frontend:** Next.js 16 (App Router)
+- **Backend & Database:** Supabase (PostgreSQL)
+- **Authentication:** Supabase Auth (Google OAuth)
+- **Realtime:** Supabase Realtime subscriptions
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion
+- **Deployment:** Vercel
 
-Each bookmark is linked to the authenticated user via `user_id`.
+---
 
-To ensure privacy:
+# 🔐 Authentication & Data Privacy
 
-- Row Level Security (RLS) is enabled on the `bookmarks` table.
-- Policies enforce:
+Authentication is handled using **Google OAuth via Supabase Auth**.
 
-```sql
-SELECT: auth.uid() = user_id
-INSERT: auth.uid() = user_id
-DELETE: auth.uid() = user_id
+Each bookmark is linked to the authenticated user's `auth.users.id`.
+
+Row Level Security (RLS) is enabled on the `bookmarks` table to enforce strict data isolation.
+
+### RLS Policies Implemented:
+
+- `SELECT`: `auth.uid() = user_id`
+- `INSERT`: `auth.uid() = user_id`
+- `DELETE`: `auth.uid() = user_id`
+
+This ensures users can only view and modify their own bookmarks.
+
+---
+
+# ⚡ Real-Time Updates
+
+Real-time functionality is implemented using Supabase’s `channel()` API.
+
+```ts
+supabase
+  .channel('realtime_bookmarks')
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'bookmarks' }, ...)
